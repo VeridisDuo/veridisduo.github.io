@@ -503,15 +503,14 @@ footer{border-top:1px solid var(--border-color);padding:1.8rem 0}
   position: fixed;
   top: 0;
   left: 0;
-  width: 500px;
-  height: 500px;
+  width: 450px;
+  height: 450px;
   border-radius: 50%;
-  pointer-events: none;
-  background: radial-gradient(circle, rgba(28, 116, 76, 0.16) 0%, rgba(28, 116, 76, 0.05) 40%, transparent 70%);
+  pointer-events: none !important;
+  background: radial-gradient(circle, rgba(28, 116, 76, 0.25) 0%, rgba(28, 116, 76, 0.08) 45%, transparent 70%);
   transform: translate(-50%, -50%);
-  z-index: 9999;
-  opacity: 0;
-  transition: opacity 0.3s ease;
+  z-index: 99999;
+  opacity: 1; /* Πάντα ορατό */
   mix-blend-mode: multiply;
 }
 
