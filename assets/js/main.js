@@ -156,13 +156,16 @@
       });
     }
 
-    /* ---------- 6. fullscreen flashlight effect ---------- */
+/* ---------- 6. fullscreen flashlight effect ---------- */
     var flashlight = document.getElementById('flashlight');
-    if (flashlight && finePointer.matches && !reduceMotion.matches) {
-      window.addEventListener('mousemove', function (e) {
+    if (flashlight) {
+      flashlight.style.left = '50vw';
+      flashlight.style.top = '50vh';
+
+      window.addEventListener('pointermove', function (e) {
         flashlight.style.left = e.clientX + 'px';
         flashlight.style.top = e.clientY + 'px';
-      });
+      }, { passive: true });
     }
   });
 })();
