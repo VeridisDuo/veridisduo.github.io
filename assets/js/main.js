@@ -1,118 +1,167 @@
-document.addEventListener('DOMContentLoaded', () => {
-    // 1. Mobile Menu Toggle
-    const menuToggle = document.getElementById('menuToggle');
-    const navLinks = document.getElementById('navLinks');
+/* Veridis Duo — main.js
+   Changes from the previous version:
+   - the cursor-glow effect was removed: it created a second glow element on top of
+     the one already in the HTML, and its mousemove handler ran querySelectorAll plus
+     a style write for every card on every pointer move, unthrottled.
+   - scroll reveals now unobserve once they fire.
+   - the NFC tilt is rAF-throttled, pointer-gated, and skipped under reduced motion.
+   - the mobile menu reports its state through aria-expanded and closes on Escape.
+*/
+(function () {
+  'use strict';
 
-    if (menuToggle && navLinks) {
-        menuToggle.addEventListener('click', () => {
-            navLinks.classList.toggle('active');
-        });
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var finePointer = window.matchMedia('(hover: hover) and (pointer: fine)');
 
-        navLinks.querySelectorAll('a').forEach(link => {
-            link.addEventListener('click', () => {
-                navLinks.classList.remove('active');
-            });
-        });
+  function ready(fn) {
+    if (document.readyState !== 'loading') fn();
+    else document.addEventListener('DOMContentLoaded', fn);
+  }
+
+  ready(function () {
+    document.documentElement.classList.add('loaded');
+
+    /* ---------- 1. mobile menu ---------- */
+    var toggle = document.getElementById('menuToggle');
+    var navLinks = document.getElementById('navLinks');
+
+    if (toggle && navLinks) {
+      var setMenu = function (open) {
+        navLinks.classList.toggle('active', open);
+        toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+
+      toggle.addEventListener('click', function () {
+        setMenu(toggle.getAttribute('aria-expanded') !== 'true');
+      });
+
+      navLinks.addEventListener('click', function (e) {
+        if (e.target.closest('a')) setMenu(false);
+      });
+
+      document.addEventListener('keydown', function (e) {
+        if (e.key === 'Escape' && toggle.getAttribute('aria-expanded') === 'true') {
+          setMenu(false);
+          toggle.focus();
+        }
+      });
     }
 
-    // 2. AJAX Contact Form Submission (Web3Forms API)
-    const contactForm = document.getElementById('contactForm');
-    const formFeedback = document.getElementById('formFeedback');
-    const submitBtn = document.getElementById('submitBtn');
-
-    if (contactForm) {
-        contactForm.addEventListener('submit', async (e) => {
-            e.preventDefault();
-            
-            submitBtn.disabled = true;
-            submitBtn.innerHTML = '<span>Αποστολή...</span> <i class="fa-solid fa-spinner fa-spin"></i>';
-            formFeedback.textContent = '';
-
-            const formData = new FormData(contactForm);
-
-            try {
-                const response = await fetch('https://api.web3forms.com/submit', {
-                    method: 'POST',
-                    body: formData
-                });
-
-                const data = await response.json();
-
-                if (data.success) {
-                    formFeedback.style.color = '#00e599';
-                    formFeedback.textContent = 'Ευχαριστούμε! Το μήνυμά σας στάλθηκε επιτυχώς.';
-                    contactForm.reset();
-                } else {
-                    formFeedback.style.color = '#ff4d4d';
-                    formFeedback.textContent = 'Υπήρξε σφάλμα. Παρακαλώ δοκιμάστε ξανά.';
-                }
-            } catch (error) {
-                formFeedback.style.color = '#ff4d4d';
-                formFeedback.textContent = 'Σφάλμα σύνδεσης με τον server.';
-            } finally {
-                submitBtn.disabled = false;
-                submitBtn.innerHTML = '<span>Αποστολή Μηνύματος</span> <i class="fa-solid fa-paper-plane"></i>';
-            }
+    /* ---------- 2. sticky nav shadow ---------- */
+    var navbar = document.getElementById('navbar');
+    if (navbar) {
+      var ticking = false;
+      var onScroll = function () {
+        if (ticking) return;
+        ticking = true;
+        requestAnimationFrame(function () {
+          navbar.classList.toggle('stuck', window.scrollY > 8);
+          ticking = false;
         });
+      };
+      window.addEventListener('scroll', onScroll, { passive: true });
+      onScroll();
     }
 
-    // 3. Interactive Cursor Spotlight Glow
-    const glow = document.createElement('div');
-    glow.classList.add('cursor-glow');
-    document.body.appendChild(glow);
+    /* ---------- 3. scroll reveal ---------- */
+    var revealTargets = document.querySelectorAll(
+      '.section-header, .service-card, .nfc-text, .nfc-visual, .how li,' +
+      '.project-card, .github-showcase-box, .about-box, .contact-info, .contact-form-wrapper'
+    );
 
-    window.addEventListener('mousemove', (e) => {
-        glow.style.left = `${e.clientX}px`;
-        glow.style.top = `${e.clientY}px`;
+    if (!('IntersectionObserver' in window)) {
+      revealTargets.forEach(function (el) { el.classList.add('active'); });
+    } else {
+      revealTargets.forEach(function (el, i) {
+        el.classList.add('reveal');
+        // stagger siblings inside the same grid, capped so nothing lags behind
+        el.style.transitionDelay = (Math.min(i % 4, 3) * 0.07) + 's';
+      });
 
-        document.querySelectorAll('.service-card, .about-box, .contact-form').forEach(card => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            
-            card.style.setProperty('--mouse-x', `${x}px`);
-            card.style.setProperty('--mouse-y', `${y}px`);
+      var revealObserver = new IntersectionObserver(function (entries) {
+        entries.forEach(function (entry) {
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add('active');
+          revealObserver.unobserve(entry.target);
         });
-    });
+      }, { threshold: 0.12, rootMargin: '0px 0px -6% 0px' });
 
-    // 4. Scroll Reveal Observer
-    const revealElements = document.querySelectorAll('.service-card, .section-header, .about-box, .nfc-grid, .contact-wrapper');
-    revealElements.forEach(el => el.classList.add('reveal'));
-
-    const revealObserver = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
-        });
-    }, { threshold: 0.12 });
-
-    revealElements.forEach(el => revealObserver.observe(el));
-
-    // 5. Interactive 3D Card Tilt on Hover
-    const nfcCard = document.querySelector('.nfc-card-mockup');
-    const nfcVisual = document.querySelector('.nfc-visual');
-
-    if (nfcCard && nfcVisual) {
-        nfcCard.classList.add('floating');
-
-        nfcVisual.addEventListener('mousemove', (e) => {
-            nfcCard.classList.remove('floating');
-            const rect = nfcVisual.getBoundingClientRect();
-            const x = e.clientX - rect.left - (rect.width / 2);
-            const y = e.clientY - rect.top - (rect.height / 2);
-
-            const rotateX = -(y / (rect.height / 2)) * 14;
-            const rotateY = (x / (rect.width / 2)) * 14;
-
-            nfcCard.style.transform = `rotateX(${rotateX}deg) rotateY(${rotateY}deg) scale3d(1.03, 1.03, 1.03)`;
-        });
-
-        nfcVisual.addEventListener('mouseleave', () => {
-            nfcCard.style.transform = 'rotateX(0deg) rotateY(0deg) scale3d(1, 1, 1)';
-            setTimeout(() => {
-                nfcCard.classList.add('floating');
-            }, 300);
-        });
+      revealTargets.forEach(function (el) { revealObserver.observe(el); });
     }
-});
+
+    /* ---------- 4. NFC card tilt ---------- */
+    var card = document.querySelector('.nfc-card-mockup');
+    var stage = document.querySelector('.nfc-visual');
+
+    if (card && stage && finePointer.matches && !reduceMotion.matches) {
+      var frame = null;
+      var pending = null;
+
+      var apply = function () {
+        frame = null;
+        if (!pending) return;
+        card.style.transform =
+          'rotateX(' + pending.x + 'deg) rotateY(' + pending.y + 'deg) scale3d(1.03,1.03,1.03)';
+      };
+
+      stage.addEventListener('mousemove', function (e) {
+        var r = stage.getBoundingClientRect();
+        var dx = e.clientX - r.left - r.width / 2;
+        var dy = e.clientY - r.top - r.height / 2;
+        pending = {
+          x: (-(dy / (r.height / 2)) * 9).toFixed(2),
+          y: ((dx / (r.width / 2)) * 9).toFixed(2)
+        };
+        if (frame === null) frame = requestAnimationFrame(apply);
+      });
+
+      stage.addEventListener('mouseleave', function () {
+        pending = null;
+        if (frame !== null) { cancelAnimationFrame(frame); frame = null; }
+        card.style.transform = '';
+      });
+    }
+
+    /* ---------- 5. contact form ---------- */
+    var form = document.getElementById('contactForm');
+    var feedback = document.getElementById('formFeedback');
+    var submitBtn = document.getElementById('submitBtn');
+
+    if (form && feedback && submitBtn) {
+      var label = submitBtn.querySelector('span');
+      var idleText = label ? label.textContent : 'Αποστολή';
+
+      form.addEventListener('submit', async function (e) {
+        e.preventDefault();
+        submitBtn.disabled = true;
+        if (label) label.textContent = 'Αποστολή…';
+        feedback.textContent = '';
+        feedback.style.color = '';
+
+        try {
+          var res = await fetch(form.action, {
+            method: 'POST',
+            body: new FormData(form),
+            headers: { Accept: 'application/json' }
+          });
+          var data = await res.json();
+
+          if (data.success) {
+            feedback.style.color = 'var(--accent-green)';
+            feedback.textContent = 'Ευχαριστούμε! Το μήνυμά σας στάλθηκε — απαντάμε αυθημερόν.';
+            form.reset();
+          } else {
+            feedback.style.color = '#b3261e';
+            feedback.textContent = 'Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή γράψτε μας στο Instagram.';
+          }
+        } catch (err) {
+          feedback.style.color = '#b3261e';
+          feedback.textContent = 'Δεν υπάρχει σύνδεση. Ελέγξτε το internet και δοκιμάστε ξανά.';
+        } finally {
+          submitBtn.disabled = false;
+          if (label) label.textContent = idleText;
+        }
+      });
+    }
+  });
+})();
