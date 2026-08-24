@@ -117,7 +117,7 @@ p{color:var(--text-muted)}
 .nav-container{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:.85rem}
 
 .brand-logo{display:flex;align-items:center;gap:.7rem}
-.nav-logo-img{width:44px;height:44px;border-radius:11px}
+.nav-logo-img{width:44px;height:120px;border-radius:11px}
 .brand-name{
   font-family:var(--font-heading);font-weight:800;font-size:1.02rem;
   letter-spacing:.10em;color:var(--text-dark);
@@ -450,4 +450,53 @@ footer{border-top:1px solid var(--border-color);padding:1.8rem 0}
   .waves path{opacity:.4;animation:none}
   .nfc-card-mockup{transition:none}
   .btn:hover,.service-card:hover,.project-card:hover,.contact-item:hover{transform:none}
+}
+
+
+/* Card Mouse Glow Spotlight */
+.service-card,
+.project-card,
+.about-box,
+.github-showcase-box,
+.contact-form-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before,
+.project-card::before,
+.about-box::before,
+.github-showcase-box::before,
+.contact-form-wrapper::before {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, -200px);
+  left: var(--mouse-x, -200px);
+  width: 320px;
+  height: 320px;
+  background: radial-gradient(circle, rgba(28, 116, 76, 0.18) 0%, rgba(28, 116, 76, 0.04) 45%, transparent 70%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  z-index: 0;
+}
+
+.service-card:hover::before,
+.project-card:hover::before,
+.about-box:hover::before,
+.github-showcase-box:hover::before,
+.contact-form-wrapper:hover::before {
+  opacity: 1;
+}
+
+/* Φροντίζουμε το περιεχόμενο να είναι πάνω από το glow */
+.service-card > *,
+.project-card > *,
+.about-box > *,
+.github-showcase-box > *,
+.contact-form-wrapper > * {
+  position: relative;
+  z-index: 1;
 }
