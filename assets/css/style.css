@@ -2,8 +2,6 @@
    Veridis Duo — style.css
    Palette: warm wheat ground, forest green brand.
    Type: Syne (display, full Greek) + Inter (body, full Greek).
-   Space Grotesk was removed: it was loaded on every page view and never used,
-   and it has no Greek glyphs at all.
    ========================================================================== */
 
 :root{
@@ -116,11 +114,12 @@ p{color:var(--text-muted)}
 .navbar.stuck{border-bottom-color:var(--border-color);box-shadow:0 8px 26px rgba(18,22,20,.05)}
 .nav-container{display:flex;align-items:center;justify-content:space-between;gap:1.5rem;padding-block:.85rem}
 
-.brand-logo{display:flex;align-items:center;gap:.7rem}
-.nav-logo-img{width:44px;height:120px;border-radius:11px}
+/* Μεγαλωμένο Logo */
+.brand-logo{display:flex;align-items:center;gap:.9rem}
+.nav-logo-img{width:150px;height:150px;border-radius:14px;object-fit:cover}
 .brand-name{
-  font-family:var(--font-heading);font-weight:800;font-size:1.02rem;
-  letter-spacing:.10em;color:var(--text-dark);
+  font-family:var(--font-heading);font-weight:800;font-size:1.22rem;
+  letter-spacing:.08em;color:var(--text-dark);
 }
 .accent-text{color:var(--accent-green)}
 
@@ -205,7 +204,7 @@ p{color:var(--text-muted)}
 @keyframes riseIn{to{transform:translateY(0)}}
 @keyframes fadeUp{to{opacity:1;transform:translateY(0)}}
 
-/* hero graphic — the plaque scene */
+/* hero graphic */
 .hero-graphic{display:grid;place-items:center}
 .tap-scene{width:min(100%,470px);filter:drop-shadow(0 26px 40px rgba(18,22,20,.10))}
 .plaque-g{animation:floaty 7s ease-in-out infinite}
@@ -218,10 +217,57 @@ p{color:var(--text-muted)}
 .waves .w3{animation:wave 4.2s ease-out infinite .68s}
 @keyframes wave{0%,30%{opacity:0}44%{opacity:.75}70%,100%{opacity:0}}
 
+/* ---------------- spotlight glow cards base ---------------- */
+.service-card,
+.project-card,
+.about-box,
+.github-showcase-box,
+.contact-form-wrapper {
+  position: relative;
+  overflow: hidden;
+}
+
+.service-card::before,
+.project-card::before,
+.about-box::before,
+.github-showcase-box::before,
+.contact-form-wrapper::before {
+  content: '';
+  position: absolute;
+  top: var(--mouse-y, -300px);
+  left: var(--mouse-x, -300px);
+  width: 380px;
+  height: 380px;
+  background: radial-gradient(circle, rgba(28, 116, 76, 0.22) 0%, rgba(28, 116, 76, 0.05) 50%, transparent 70%);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.25s ease;
+  z-index: 1;
+}
+
+.service-card:hover::before,
+.project-card:hover::before,
+.about-box:hover::before,
+.github-showcase-box:hover::before,
+.contact-form-wrapper:hover::before {
+  opacity: 1;
+}
+
+.service-card > *,
+.project-card > *,
+.about-box > *,
+.github-showcase-box > *,
+.contact-form-wrapper > * {
+  position: relative;
+  z-index: 2;
+}
+
 /* ---------------- services ---------------- */
 .services-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(248px,1fr));gap:clamp(1rem,2vw,1.5rem)}
 .service-card{
-  position:relative;background:var(--bg-card);border:1px solid var(--border-color);
+  background:var(--bg-card);border:1px solid var(--border-color);
   border-radius:var(--radius-lg);padding:1.9rem 1.7rem;
   display:flex;flex-direction:column;gap:.7rem;
   transition:transform .28s var(--ease-out),border-color .28s var(--ease-soft),box-shadow .28s var(--ease-soft);
@@ -452,51 +498,29 @@ footer{border-top:1px solid var(--border-color);padding:1.8rem 0}
   .btn:hover,.service-card:hover,.project-card:hover,.contact-item:hover{transform:none}
 }
 
-
-/* Card Mouse Glow Spotlight */
-.service-card,
-.project-card,
-.about-box,
-.github-showcase-box,
-.contact-form-wrapper {
-  position: relative;
-  overflow: hidden;
-}
-
-.service-card::before,
-.project-card::before,
-.about-box::before,
-.github-showcase-box::before,
-.contact-form-wrapper::before {
-  content: '';
-  position: absolute;
-  top: var(--mouse-y, -200px);
-  left: var(--mouse-x, -200px);
-  width: 320px;
-  height: 320px;
-  background: radial-gradient(circle, rgba(28, 116, 76, 0.18) 0%, rgba(28, 116, 76, 0.04) 45%, transparent 70%);
-  transform: translate(-50%, -50%);
+/* Fullpage Cursor Flashlight */
+.cursor-flashlight {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 500px;
+  height: 500px;
   border-radius: 50%;
   pointer-events: none;
+  background: radial-gradient(circle, rgba(28, 116, 76, 0.16) 0%, rgba(28, 116, 76, 0.05) 40%, transparent 70%);
+  transform: translate(-50%, -50%);
+  z-index: 9999;
   opacity: 0;
   transition: opacity 0.3s ease;
-  z-index: 0;
+  mix-blend-mode: multiply;
 }
 
-.service-card:hover::before,
-.project-card:hover::before,
-.about-box:hover::before,
-.github-showcase-box:hover::before,
-.contact-form-wrapper:hover::before {
+body:hover .cursor-flashlight {
   opacity: 1;
 }
 
-/* Φροντίζουμε το περιεχόμενο να είναι πάνω από το glow */
-.service-card > *,
-.project-card > *,
-.about-box > *,
-.github-showcase-box > *,
-.contact-form-wrapper > * {
-  position: relative;
-  z-index: 1;
+@media (max-width: 768px), (pointer: coarse) {
+  .cursor-flashlight {
+    display: none;
+  }
 }
