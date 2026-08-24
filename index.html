@@ -1,327 +1,432 @@
 <!DOCTYPE html>
 <html lang="el">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Veridis Duo | Software, Web & Smart NFC Solutions</title>
-    <meta name="description" content="Σύγχρονες ψηφιακές λύσεις, κατασκευή ιστοσελίδων, διαχείριση social media, γραφιστικά και έξυπνες NFC κάρτες & πλακέτες.">
-    
-    <link rel="icon" type="image/png" href="assets/img/Veridis_Duo.png">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Veridis Duo | Ιστοσελίδες, Γραφιστικά & Έξυπνες NFC Πλακέτες Google</title>
+<meta name="description" content="Κατασκευή ιστοσελίδων, εταιρική ταυτότητα, διαχείριση social media και έξυπνες NFC κάρτες & πλακέτες Google Review. Ανεβάστε την εικόνα και τις κριτικές της επιχείρησής σας.">
+<link rel="canonical" href="https://veridisduo.github.io/">
 
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-    <link rel="stylesheet" href="assets/css/style.css">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://veridisduo.github.io/">
+<meta property="og:title" content="Veridis Duo | Ιστοσελίδες, Γραφιστικά & NFC Πλακέτες Google">
+<meta property="og:description" content="Ψηφιακές λύσεις για μικρές επιχειρήσεις: ιστοσελίδες, branding, social media και NFC πλακέτες που πολλαπλασιάζουν τις κριτικές σας στο Google.">
+<meta property="og:image" content="https://veridisduo.github.io/assets/img/Veridis_Duo.png">
+<meta property="og:locale" content="el_GR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Veridis Duo">
+<meta name="twitter:description" content="Ιστοσελίδες, γραφιστικά και έξυπνες NFC πλακέτες Google Review.">
+<meta name="twitter:image" content="https://veridisduo.github.io/assets/img/Veridis_Duo.png">
+<meta name="theme-color" content="#f5eedf">
+
+<link rel="icon" type="image/png" href="assets/img/Veridis_Duo.png">
+<link rel="apple-touch-icon" href="assets/img/Veridis_Duo.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Syne:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="assets/css/style.css">
+
+<script type="application/ld+json">
+{
+  "@context":"https://schema.org",
+  "@type":"ProfessionalService",
+  "name":"Veridis Duo",
+  "url":"https://veridisduo.github.io/",
+  "image":"https://veridisduo.github.io/assets/img/Veridis_Duo.png",
+  "logo":"https://veridisduo.github.io/assets/img/Veridis_Duo.png",
+  "description":"Κατασκευή ιστοσελίδων, εταιρική ταυτότητα, διαχείριση social media και έξυπνες NFC κάρτες και πλακέτες Google Review.",
+  "areaServed":"GR",
+  "availableLanguage":["el","en"],
+  "sameAs":["https://www.instagram.com/veridis_duo_/","https://github.com/MASCARI1914"],
+  "hasOfferCatalog":{
+    "@type":"OfferCatalog",
+    "name":"Υπηρεσίες",
+    "itemListElement":[
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Κατασκευή ιστοσελίδων"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Graphic design & branding"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"Διαχείριση social media"}},
+      {"@type":"Offer","itemOffered":{"@type":"Service","name":"NFC κάρτες & πλακέτες Google Review"}}
+    ]
+  }
+}
+</script>
 </head>
 <body>
 
-    <div class="cursor-glow" id="cursorGlow"></div>
+<a class="skip" href="#main">Μετάβαση στο περιεχόμενο</a>
 
-    <nav class="navbar" id="navbar">
-        <div class="container nav-container">
-            <a href="#" class="brand-logo">
-                <img src="assets/img/Veridis_Duo.png" alt="Veridis Duo Logo" class="nav-logo-img">
-                <span class="brand-name">VERIDIS <span class="accent-text">DUO</span></span>
-            </a>
-            <ul class="nav-links" id="navLinks">
-                <li><a href="#services">Υπηρεσίες</a></li>
-                <li><a href="#projects">Έργα</a></li>
-                <li><a href="#nfc-solutions">NFC Solutions</a></li>
-                <li><a href="#about">Σχετικά</a></li>
-                <li><a href="#contact" class="btn btn-nav">Επικοινωνία</a></li>
-            </ul>
-            <button class="mobile-toggle" id="menuToggle" aria-label="Toggle Menu">
-                <i class="fa-solid fa-bars-staggered"></i>
-            </button>
+<!-- ============ icon sprite (replaces the Font Awesome CDN) ============ -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false"><defs>
+  <symbol id="i-code" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="m8 17-5-5 5-5M16 7l5 5-5 5"/></symbol>
+  <symbol id="i-spark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6.3 6.3l2.8 2.8M14.9 14.9l2.8 2.8M17.7 6.3l-2.8 2.8M9.1 14.9l-2.8 2.8"/></symbol>
+  <symbol id="i-social" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1.1" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-nfc" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M7 5a12 12 0 0 1 0 14M11 8a7 7 0 0 1 0 8M15 10.5a3 3 0 0 1 0 3M19 4a17 17 0 0 1 0 16"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h14M13 6l6 6-6 6"/></symbol>
+  <symbol id="i-ext" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14 4h6v6M20 4l-9 9M18 14v5a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h5"/></symbol>
+  <symbol id="i-github" viewBox="0 0 24 24" fill="currentColor"><path d="M12 1.5A10.5 10.5 0 0 0 1.5 12c0 4.64 3 8.57 7.18 9.96.52.1.71-.23.71-.5v-1.75c-2.92.64-3.54-1.4-3.54-1.4-.48-1.22-1.17-1.55-1.17-1.55-.96-.65.07-.64.07-.64 1.06.08 1.61 1.09 1.61 1.09.94 1.6 2.47 1.14 3.07.87.1-.68.37-1.14.67-1.4-2.33-.27-4.78-1.17-4.78-5.18 0-1.15.41-2.08 1.08-2.81-.11-.27-.47-1.34.1-2.79 0 0 .88-.28 2.88 1.07a9.9 9.9 0 0 1 5.24 0c2-1.35 2.88-1.07 2.88-1.07.57 1.45.21 2.52.1 2.79.68.73 1.08 1.66 1.08 2.81 0 4.02-2.46 4.9-4.8 5.16.38.33.72.97.72 1.96v2.9c0 .28.19.61.72.5A10.5 10.5 0 0 0 22.5 12 10.5 10.5 0 0 0 12 1.5Z"/></symbol>
+  <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></symbol>
+  <symbol id="i-mobile" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="3"/><path d="M10.5 18.4h3"/></symbol>
+  <symbol id="i-refresh" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 12a8.5 8.5 0 1 1-2.6-6.1"/><path d="M20.5 4v5h-5"/></symbol>
+  <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2.7 20 6v6.2c0 4.6-3.3 7.7-8 9.1-4.7-1.4-8-4.5-8-9.1V6z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M21.5 2.5 11 13"/><path d="M21.5 2.5 15 21l-4-8-8-4z"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h11"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M6 6l12 12M18 6 6 18"/></symbol>
+  <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="m12 2.6 2.9 5.9 6.5.9-4.7 4.6 1.1 6.5-5.8-3-5.8 3 1.1-6.5L2.6 9.4l6.5-.9z"/></symbol>
+</defs></svg>
+
+<nav class="navbar" id="navbar">
+  <div class="container nav-container">
+    <a href="#top" class="brand-logo" aria-label="Veridis Duo — αρχική">
+      <img src="assets/img/Veridis_Duo.png" alt="" width="800" height="800" class="nav-logo-img" fetchpriority="high" decoding="async">
+      <span class="brand-name">VERIDIS <span class="accent-text">DUO</span></span>
+    </a>
+
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#services">Υπηρεσίες</a></li>
+      <li><a href="#nfc-solutions">NFC Πλακέτες</a></li>
+      <li><a href="#projects">Έργα</a></li>
+      <li><a href="#about">Σχετικά</a></li>
+      <li><a href="#contact" class="btn btn-nav">Επικοινωνία</a></li>
+    </ul>
+
+    <button class="mobile-toggle" id="menuToggle" aria-label="Μενού" aria-expanded="false" aria-controls="navLinks">
+      <svg class="ico ico-open" aria-hidden="true"><use href="#i-menu"></use></svg>
+      <svg class="ico ico-close" aria-hidden="true"><use href="#i-close"></use></svg>
+    </button>
+  </div>
+</nav>
+
+<main id="main">
+
+<header class="hero-section" id="top">
+  <div class="hero-bg-glow" aria-hidden="true"></div>
+  <div class="container hero-container">
+
+    <div class="hero-content">
+      <div class="badge"><span class="pulse-dot" aria-hidden="true"></span> Ψηφιακές λύσεις για επιχειρήσεις</div>
+
+      <h1 class="hero-title">
+        <span class="l"><span>Η επιχείρησή σας,</span></span>
+        <span class="l"><span>με την <span class="gradient-text">εικόνα</span></span></span>
+        <span class="l"><span>που της αξίζει.</span></span>
+      </h1>
+
+      <p class="hero-subtitle">
+        Ιστοσελίδες, εταιρική ταυτότητα, διαχείριση social media και έξυπνες πλακέτες NFC
+        που πολλαπλασιάζουν τις κριτικές σας στο Google.
+      </p>
+
+      <div class="hero-cta">
+        <a href="#contact" class="btn btn-primary">Ξεκινήστε σήμερα <svg class="ico" aria-hidden="true"><use href="#i-arrow"></use></svg></a>
+        <a href="#nfc-solutions" class="btn btn-secondary">Δείτε την πλακέτα NFC</a>
+      </div>
+
+      <ul class="hero-proof">
+        <li><strong>NTAG215</strong><span>επανεγγράψιμο chip</span></li>
+        <li><strong>iOS &amp; Android</strong><span>χωρίς εφαρμογή</span></li>
+        <li><strong>1 tap</strong><span>μέχρι την κριτική</span></li>
+      </ul>
+    </div>
+
+    <!-- the plaque is the differentiator — it belongs in the hero -->
+    <div class="hero-graphic" aria-hidden="true">
+      <div class="tap-scene">
+        <svg class="tap-svg" viewBox="0 0 440 460" role="img">
+          <defs>
+            <linearGradient id="plaqueG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#fdfbf7"/><stop offset="1" stop-color="#e9dfcc"/>
+            </linearGradient>
+            <linearGradient id="discG" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#2f9166"/><stop offset=".55" stop-color="#1c744c"/><stop offset="1" stop-color="#125034"/>
+            </linearGradient>
+            <linearGradient id="phoneG" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0" stop-color="#20272b"/><stop offset="1" stop-color="#0e1214"/>
+            </linearGradient>
+          </defs>
+
+          <ellipse cx="200" cy="416" rx="150" ry="20" fill="#12160f" opacity=".10"/>
+
+          <!-- plaque -->
+          <g class="plaque-g">
+            <rect x="46" y="70" width="230" height="300" rx="26" fill="url(#plaqueG)" stroke="#d8cbba"/>
+            <circle cx="161" cy="150" r="44" fill="url(#discG)"/>
+            <circle cx="161" cy="150" r="55" fill="none" stroke="#1c744c" stroke-opacity=".35"
+                    stroke-width="2" stroke-dasharray="6 9" stroke-linecap="round"/>
+            <text x="161" y="152" text-anchor="middle" dominant-baseline="central"
+                  font-family="Syne, sans-serif" font-weight="700" font-size="34" fill="#f3faf5">VD</text>
+
+            <g fill="#e8b33a">
+              <use href="#i-star" x="90" y="220" width="19" height="19"/>
+              <use href="#i-star" x="117" y="220" width="19" height="19"/>
+              <use href="#i-star" x="144" y="220" width="19" height="19"/>
+              <use href="#i-star" x="171" y="220" width="19" height="19"/>
+              <use href="#i-star" x="198" y="220" width="19" height="19"/>
+            </g>
+
+            <text x="161" y="272" text-anchor="middle" font-family="Inter, sans-serif"
+                  font-size="14" font-weight="600" fill="#121614">Αφήστε μας κριτική</text>
+            <text x="161" y="294" text-anchor="middle" font-family="Inter, sans-serif"
+                  font-size="11.5" fill="#525a55">Ακουμπήστε το κινητό σας</text>
+            <text x="161" y="340" text-anchor="middle" font-family="Syne, sans-serif"
+                  font-size="12" font-weight="700" letter-spacing="4" fill="#1c744c">VERIDIS DUO</text>
+          </g>
+
+          <!-- phone tapping -->
+          <g class="phone-g">
+            <rect x="304" y="176" width="112" height="196" rx="20" fill="url(#phoneG)"/>
+            <rect x="311" y="183" width="98" height="182" rx="15" fill="#fdfbf7"/>
+            <rect x="342" y="191" width="36" height="5" rx="2.5" fill="#0e1214" opacity=".25"/>
+            <circle cx="360" cy="228" r="15" fill="url(#discG)"/>
+            <rect x="332" y="254" width="56" height="6" rx="3" fill="#121614" opacity=".18"/>
+            <g fill="#e8b33a">
+              <use href="#i-star" x="328" y="272" width="12" height="12"/>
+              <use href="#i-star" x="343" y="272" width="12" height="12"/>
+              <use href="#i-star" x="358" y="272" width="12" height="12"/>
+              <use href="#i-star" x="373" y="272" width="12" height="12"/>
+              <use href="#i-star" x="388" y="272" width="12" height="12"/>
+            </g>
+            <rect x="332" y="300" width="56" height="18" rx="9" fill="#1c744c"/>
+            <rect x="332" y="330" width="40" height="5" rx="2.5" fill="#121614" opacity=".12"/>
+          </g>
+
+          <!-- tap waves -->
+          <g class="waves" fill="none" stroke="#1c744c" stroke-linecap="round" stroke-width="3">
+            <path class="w1" d="M298 234a24 24 0 0 0 0 38"/>
+            <path class="w2" d="M288 218a44 44 0 0 0 0 70"/>
+            <path class="w3" d="M278 202a64 64 0 0 0 0 102"/>
+          </g>
+        </svg>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="section services-section" id="services">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="tag">ΟΙ ΥΠΗΡΕΣΙΕΣ ΜΑΣ</span>
+      <h2>Τι προσφέρουμε</h2>
+      <p>Ολοκληρωμένες λύσεις πληροφορικής, design και marketing προσαρμοσμένες στις ανάγκες σας.</p>
+    </div>
+
+    <div class="services-grid">
+      <article class="service-card">
+        <div class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-code"></use></svg></div>
+        <h3>Κατασκευή ιστοσελίδων</h3>
+        <p>Responsive, σύγχρονα και αστραπιαία γρήγορα websites και web applications, με έμφαση στην εμπειρία χρήστη.</p>
+        <span class="tech-pill">Web apps &amp; sites</span>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-spark"></use></svg></div>
+        <h3>Graphic design &amp; branding</h3>
+        <p>Λογότυπα, εταιρική ταυτότητα, σχεδιασμός ενδυμάτων και γραφικά για έντυπη ή ψηφιακή χρήση.</p>
+        <span class="tech-pill">Branding &amp; apparel</span>
+      </article>
+
+      <article class="service-card">
+        <div class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-social"></use></svg></div>
+        <h3>Social media management</h3>
+        <p>Στρατηγική ανάπτυξης, matchday graphics, content creation και διαχείριση λογαριασμών για brands και αθλητικούς συλλόγους.</p>
+        <span class="tech-pill">Growth &amp; content</span>
+      </article>
+
+      <article class="service-card is-feature">
+        <div class="service-icon"><svg class="ico" aria-hidden="true"><use href="#i-nfc"></use></svg></div>
+        <h3>Έξυπνες NFC κάρτες &amp; πλακέτες</h3>
+        <p>Ανέπαφες ψηφιακές επαγγελματικές κάρτες και επιτραπέζιες πλακέτες Google Review — αλληλεπίδραση με ένα μόνο tap.</p>
+        <span class="tech-pill">NTAG215 hardware</span>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section class="section nfc-section" id="nfc-solutions">
+  <div class="container">
+    <div class="nfc-grid">
+      <div class="nfc-text">
+        <span class="tag">INNOVATION</span>
+        <h2>Έξυπνες κάρτες &amp; πλακέτες NFC</h2>
+        <p class="lead">
+          Αντικαταστήστε τις χάρτινες κάρτες και πολλαπλασιάστε τις κριτικές σας στο Google.
+          Ένα άγγιγμα του κινητού και ο πελάτης βρίσκεται στην αξιολόγησή σας.
+        </p>
+
+        <ul class="feature-list">
+          <li>
+            <div class="icon-box"><svg class="ico" aria-hidden="true"><use href="#i-mobile"></use></svg></div>
+            <div><h3>100% συμβατότητα</h3><p>Λειτουργεί αυτόματα σε iOS και Android, χωρίς καμία επιπλέον εφαρμογή.</p></div>
+          </li>
+          <li>
+            <div class="icon-box"><svg class="ico" aria-hidden="true"><use href="#i-refresh"></use></svg></div>
+            <div><h3>Επανεγγράψιμο chip NTAG215</h3><p>Αλλάζετε το link και τα στοιχεία σας όσες φορές θέλετε.</p></div>
+          </li>
+          <li>
+            <div class="icon-box"><svg class="ico" aria-hidden="true"><use href="#i-shield"></use></svg></div>
+            <div><h3>Ανθεκτικό υλικό PVC</h3><p>Κατασκευασμένο για μακροχρόνια καθημερινή χρήση στο ταμείο.</p></div>
+          </li>
+        </ul>
+      </div>
+
+      <div class="nfc-visual">
+        <div class="nfc-card-mockup">
+          <div class="chip-icon"><svg class="ico" aria-hidden="true"><use href="#i-nfc"></use></svg></div>
+          <div class="google-logo">Google Reviews &amp; Business</div>
+          <p>Ακουμπήστε το κινητό σας εδώ για άμεση σύνδεση</p>
+          <div class="card-footer"><span>VERIDIS DUO</span><span>NFC TAP ENABLED</span></div>
         </div>
-    </nav>
+      </div>
+    </div>
 
-    <header class="hero-section">
-        <div class="hero-bg-glow"></div>
-        <div class="container hero-container">
-            <div class="hero-content">
-                <div class="badge">
-                    <span class="pulse-dot"></span> Next-Gen Digital Agency
-                </div>
-                <h1 class="hero-title">
-                    Αναβαθμίστε την ψηφιακή σας παρουσία με <span class="gradient-text">Veridis Duo</span>.
-                </h1>
-                <p class="hero-subtitle">
-                    Σχεδιάζουμε bespoke ιστοσελίδες, διαχειριζόμαστε επαγγελματικά τα Social Media σας, δημιουργούμε μοναδικά γραφιστικά και εκσυγχρονίζουμε την επιχείρησή σας με έξυπνες κάρτες και πλακέτες NFC.
-                </p>
-                <div class="hero-cta">
-                    <a href="#contact" class="btn btn-primary">Ξεκινήστε Σήμερα <i class="fa-solid fa-arrow-right"></i></a>
-                    <a href="#projects" class="btn btn-secondary">Δείτε τα Έργα μας</a>
-                </div>
-            </div>
-            <div class="hero-graphic">
-                <div class="card-3d-wrap">
-                    <div class="card-3d">
-                        <div class="card-glow-bg"></div>
-                        <img src="assets/img/Veridis_Duo.png" alt="Veridis Duo 3D Emblem" class="hero-logo-img">
-                        <div class="card-details">
-                            <h3>Veridis Duo</h3>
-                            <p>Digital Engineering & Design</p>
-                        </div>
-                    </div>
-                </div>
-            </div>
+    <ol class="how">
+      <li><span class="how-n">01</span><h3>Την τοποθετείτε στο ταμείο</h3><p>Σας τη στέλνουμε έτοιμη, προγραμματισμένη με το προφίλ σας. Δεν ρυθμίζετε τίποτα.</p></li>
+      <li><span class="how-n">02</span><h3>Ο πελάτης την ακουμπά</h3><p>Ανοίγει κατευθείαν η φόρμα κριτικής — χωρίς αναζήτηση, χωρίς εφαρμογή.</p></li>
+      <li><span class="how-n">03</span><h3>Ανεβαίνετε στο Google</h3><p>Περισσότερες κριτικές, ψηλότερη θέση στις τοπικές αναζητήσεις, περισσότεροι πελάτες.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="section projects-section" id="projects">
+  <div class="container">
+    <div class="section-header text-center">
+      <span class="tag">PORTFOLIO &amp; CASE STUDIES</span>
+      <h2>Επιλεγμένα έργα</h2>
+      <p>Δείγματα δουλειάς σε software development, graphic design και social media management.</p>
+    </div>
+
+    <div class="projects-grid">
+      <article class="project-card">
+        <div class="project-tag">Sports branding</div>
+        <h3>Social media &amp; matchday graphics</h3>
+        <p class="project-desc">Ολοκληρωμένη διαχείριση social media για ποδοσφαιρικό σύλλογο: matchday visual identity, γραφικά ανακοινώσεων και real-time coverage.</p>
+        <div class="project-tech"><span>Photoshop</span><span>Illustrator</span><span>Social strategy</span></div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tag">Apparel &amp; fashion</div>
+        <h3>Graphic design για brand ρούχων</h3>
+        <p class="project-desc">Creative visual design και εικονογράφηση για σειρές ενδυμάτων. Πρωτότυπα artworks για t-shirts και lifestyle collections.</p>
+        <div class="project-tech"><span>Vector art</span><span>Apparel graphics</span><span>Print ready</span></div>
+      </article>
+
+      <article class="project-card">
+        <div class="project-tag">Hardware &amp; NFC</div>
+        <h3>Smart NFC review stand</h3>
+        <p class="project-desc">Επιτραπέζια stand και επαγγελματικές κάρτες NTAG215 με dynamic link routing για αύξηση των θετικών αξιολογήσεων.</p>
+        <div class="project-tech"><span>NTAG215</span><span>Dynamic routing</span><span>PVC cards</span></div>
+      </article>
+    </div>
+
+    <div class="github-showcase-box">
+      <div class="github-showcase-text">
+        <div class="github-icon-large"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg></div>
+        <div>
+          <h3>Εξερευνήστε τον κώδικα &amp; τα projects μας</h3>
+          <p>Αναλυτικά αποθετήρια, εφαρμογές και open-source projects στο GitHub προφίλ.</p>
         </div>
-    </header>
+      </div>
+      <a href="https://github.com/MASCARI1914" target="_blank" rel="noopener noreferrer" class="btn btn-github">
+        <svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>
+        <span>MASCARI1914 on GitHub</span>
+        <svg class="ico" aria-hidden="true"><use href="#i-ext"></use></svg>
+      </a>
+    </div>
+  </div>
+</section>
 
-    <section class="section services-section" id="services">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="tag">ΟΙ ΥΠΗΡΕΣΙΕΣ ΜΑΣ</span>
-                <h2>Τι Προσφέρουμε</h2>
-                <p>Ολοκληρωμένες λύσεις πληροφορικής, design και marketing προσαρμοσμένες στις ανάγκες σας.</p>
-            </div>
-            
-            <div class="services-grid">
-                <div class="service-card">
-                    <div class="service-icon"><i class="fa-solid fa-code"></i></div>
-                    <h3>Κατασκευή Ιστοσελίδων</h3>
-                    <p>Σχεδιασμός responsive, σύγχρονων και αστραπιαία γρήγορων websites και web applications με έμφαση στην εμπειρία χρήστη (UI/UX).</p>
-                    <span class="tech-pill">Web Apps & Sites</span>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
-                    <h3>Graphic Design & Branding</h3>
-                    <p>Σχεδιασμός λογοτύπων, εταιρικής ταυτότητας, ενδυμάτων (apparel design) και εντυπωσιακών γραφικών για έντυπη ή ψηφιακή χρήση.</p>
-                    <span class="tech-pill">Branding & Apparel</span>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon"><i class="fa-brands fa-instagram"></i></div>
-                    <h3>Social Media Management</h3>
-                    <p>Στρατηγική ανάπτυξης, matchday graphics, content creation και διαχείριση λογαριασμών (Instagram, Facebook, TikTok) για brands και αθλητικούς συλλόγους.</p>
-                    <span class="tech-pill">Growth & Content</span>
-                </div>
-
-                <div class="service-card">
-                    <div class="service-icon"><i class="fa-solid fa-nfc-symbol"></i></div>
-                    <h3>Smart NFC Κάρτες & Πλακέτες</h3>
-                    <p>Ανέπαφες ψηφιακές επαγγελματικές κάρτες και επιτραπέζιες πλακέτες Google Review για άμεση αλληλεπίδραση με ένα μόνο tap.</p>
-                    <span class="tech-pill">NTAG215 Hardware</span>
-                </div>
-            </div>
+<section class="section about-section" id="about">
+  <div class="container">
+    <div class="about-box">
+      <div class="about-content">
+        <span class="tag">ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ</span>
+        <h2>Ποιοι είμαστε</h2>
+        <p>
+          Η <strong>Veridis Duo</strong> δημιουργήθηκε για να αναπτύξει την εικόνα των επιχειρήσεων με
+          τεχνολογία αιχμής. Κατασκευή ιστοσελίδων, ολοκληρωμένη εταιρική ταυτότητα, διαχείριση social
+          media και hardware NFC λύσεις — από έναν συνεργάτη.
+        </p>
+        <div class="stats-row">
+          <div><span class="stat-num">100%</span><span class="stat-lbl">Bespoke design</span></div>
+          <div><span class="stat-num">NFC</span><span class="stat-lbl">Smart interactivity</span></div>
+          <div><span class="stat-num">Fast</span><span class="stat-lbl">Turnaround &amp; support</span></div>
         </div>
-    </section>
+      </div>
+    </div>
+  </div>
+</section>
 
-    <section class="section projects-section" id="projects">
-        <div class="container">
-            <div class="section-header text-center">
-                <span class="tag">PORTFOLIO & CASE STUDIES</span>
-                <h2>Επιλεγμένα Έργα</h2>
-                <p>Δείγματα δουλειάς σε software development, graphic design και social media management.</p>
-            </div>
+<section class="section contact-section" id="contact">
+  <div class="container contact-grid">
+    <div class="contact-info">
+      <span class="tag">ΕΠΙΚΟΙΝΩΝΙΑ</span>
+      <h2>Ας συνεργαστούμε.</h2>
+      <p>Έχετε κάποιο project στο μυαλό σας ή θέλετε να αναβαθμίσετε την ψηφιακή σας παρουσία; Γράψτε μας.</p>
 
-            <div class="projects-grid">
-                <div class="project-card">
-                    <div class="project-tag"><i class="fa-solid fa-futbol"></i> Sports Branding</div>
-                    <h3>Social Media & Matchday Graphics</h3>
-                    <p class="project-desc">
-                        Ολοκληρωμένη διαχείριση social media για ποδοσφαιρικό σύλλογο. Δημιουργία matchday visual identity, γραφικών ανακοινώσεων και real-time coverage.
-                    </p>
-                    <div class="project-tech">
-                        <span>Photoshop</span>
-                        <span>Illustrator</span>
-                        <span>Social Strategy</span>
-                    </div>
-                </div>
+      <div class="contact-methods">
+        <a class="contact-item" href="https://www.instagram.com/veridis_duo_/" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" aria-hidden="true"><use href="#i-social"></use></svg>
+          <div><strong>Instagram Direct</strong><p>@veridis_duo_</p></div>
+        </a>
+        <a class="contact-item" href="https://github.com/MASCARI1914" target="_blank" rel="noopener noreferrer">
+          <svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg>
+          <div><strong>GitHub</strong><p>github.com/MASCARI1914</p></div>
+        </a>
+      </div>
+    </div>
 
-                <div class="project-card">
-                    <div class="project-tag"><i class="fa-solid fa-shirt"></i> Apparel & Fashion</div>
-                    <h3>Graphic Design για Brand Ρούχων</h3>
-                    <p class="project-desc">
-                        Creative visual design και εικονογράφηση για σειρές ενδυμάτων. Σχεδιασμός πρωτότυπων artworks για t-shirts και lifestyle apparel collections.
-                    </p>
-                    <div class="project-tech">
-                        <span>Vector Art</span>
-                        <span>Apparel Graphics</span>
-                        <span>Print Ready</span>
-                    </div>
-                </div>
+    <div class="contact-form-wrapper">
+      <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="53691fc7-a143-46b6-99ec-f3da63b6e9b6">
+        <input type="hidden" name="subject" value="Νέο μήνυμα από τη φόρμα Veridis Duo">
+        <input type="checkbox" name="botcheck" class="hidden" style="display:none" tabindex="-1" autocomplete="off">
 
-                <div class="project-card">
-                    <div class="project-tag"><i class="fa-solid fa-microchip"></i> Hardware & NFC</div>
-                    <h3>Smart NFC Review Stand</h3>
-                    <p class="project-desc">
-                        Επιτραπέζια stand και επαγγελματικές κάρτες τεχνολογίας NTAG215 με ενσωματωμένο dynamic link routing για αύξηση θετικών αξιολογήσεων.
-                    </p>
-                    <div class="project-tech">
-                        <span>NTAG215</span>
-                        <span>Dynamic Routing</span>
-                        <span>PVC Cards</span>
-                    </div>
-                </div>
-            </div>
-
-            <div class="github-showcase-box">
-                <div class="github-showcase-text">
-                    <div class="github-icon-large"><i class="fa-brands fa-github"></i></div>
-                    <div>
-                        <h3>Εξερευνήστε τον κώδικα & τα projects μας</h3>
-                        <p>Δείτε αναλυτικά αποθετήρια, εφαρμογές και open-source projects στο GitHub προφίλ.</p>
-                    </div>
-                </div>
-                <a href="https://github.com/MASCARI1914" target="_blank" rel="noopener noreferrer" class="btn btn-github">
-                    <i class="fa-brands fa-github"></i> <span>MASCARI1914 on GitHub</span> <i class="fa-solid fa-arrow-up-right-from-square"></i>
-                </a>
-            </div>
+        <div class="form-group">
+          <label for="name">Ονοματεπώνυμο</label>
+          <input type="text" id="name" name="name" required autocomplete="name" placeholder="π.χ. Γιάννης Παπαδόπουλος">
         </div>
-    </section>
-
-    <section class="section nfc-section" id="nfc-solutions">
-        <div class="container nfc-grid">
-            <div class="nfc-text">
-                <span class="tag">INNOVATION</span>
-                <h2>Έξυπνες Κάρτες & Πλακέτες NFC</h2>
-                <p>
-                    Αντικαταστήστε τις παραδοσιακές χάρτινες κάρτες και πολλαπλασιάστε τις κριτικές της επιχείρησής σας στο Google. Με ένα απλό άγγιγμα του κινητού, ο πελάτης οδηγείται άμεσα στο προφίλ ή την αξιολόγησή σας.
-                </p>
-                <ul class="feature-list">
-                    <li>
-                        <div class="icon-box"><i class="fa-solid fa-mobile-screen"></i></div>
-                        <div>
-                            <h3>100% Συμβατότητα</h3>
-                            <p>Λειτουργεί αυτόματα σε iOS & Android συσκευές χωρίς καμία επιπλέον εφαρμογή.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="icon-box"><i class="fa-solid fa-rotate"></i></div>
-                        <div>
-                            <h3>Επανεγγράψιμο Chip NTAG215</h3>
-                            <p>Δυνατότητα αλλαγής του link και των στοιχείων σας όσες φορές επιθυμείτε.</p>
-                        </div>
-                    </li>
-                    <li>
-                        <div class="icon-box"><i class="fa-solid fa-shield-halved"></i></div>
-                        <div>
-                            <h3>Ανθεκτικό Υλικό PVC</h3>
-                            <p>Κατασκευασμένο για μακροχρόνια καθημερινή χρήση.</p>
-                        </div>
-                    </li>
-                </ul>
-            </div>
-            <div class="nfc-visual">
-                <div class="nfc-card-mockup">
-                    <div class="chip-icon"><i class="fa-solid fa-wifi"></i></div>
-                    <div class="google-logo">Google Reviews & Business</div>
-                    <p>Ακουμπήστε το κινητό σας εδώ για άμεση σύνδεση</p>
-                    <div class="card-footer">
-                        <span>VERIDIS DUO</span>
-                        <span>NFC TAP ENABLED</span>
-                    </div>
-                </div>
-            </div>
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" required autocomplete="email" placeholder="name@example.com">
         </div>
-    </section>
-
-    <section class="section about-section" id="about">
-        <div class="container">
-            <div class="about-box">
-                <div class="about-content">
-                    <span class="tag">ΣΧΕΤΙΚΑ ΜΕ ΕΜΑΣ</span>
-                    <h2>Ποιοι Είμαστε</h2>
-                    <p>
-                        Η <strong>Veridis Duo</strong> δημιουργήθηκε για να αναπτύξει την εικόνα των επιχειρήσεων με τεχνολογία αιχμής. Προσφέρουμε bespoke κατασκευή ιστοσελίδων, ολοκληρωμένη εταιρική ταυτότητα, διαχείριση social media και hardware NFC λύσεις.
-                    </p>
-                    <div class="stats-row">
-                        <div>
-                            <span class="stat-num">100%</span>
-                            <span class="stat-lbl">Bespoke Design</span>
-                        </div>
-                        <div>
-                            <span class="stat-num">NFC</span>
-                            <span class="stat-lbl">Smart Interactivity</span>
-                        </div>
-                        <div>
-                            <span class="stat-num">Fast</span>
-                            <span class="stat-lbl">Turnaround & Support</span>
-                        </div>
-                    </div>
-                </div>
-            </div>
+        <div class="form-group">
+          <label for="service">Ενδιαφέρον για υπηρεσία</label>
+          <select id="service" name="service">
+            <option value="web">Κατασκευή ιστοσελίδας</option>
+            <option value="graphic-apparel">Graphic design &amp; apparel</option>
+            <option value="social-sports">Social media &amp; sports graphics</option>
+            <option value="nfc">NFC κάρτες &amp; πλακέτες review</option>
+            <option value="all">Ολοκληρωμένο πακέτο</option>
+          </select>
         </div>
-    </section>
-
-    <section class="section contact-section" id="contact">
-        <div class="container hero-container">
-            <div class="contact-info">
-                <span class="tag">ΕΠΙΚΟΙΝΩΝΙΑ</span>
-                <h2>Ας συνεργαστούμε.</h2>
-                <p>Έχετε κάποιο project στο μυαλό σας ή θέλετε να αναβαθμίσετε την ψηφιακή σας παρουσία; Επικοινωνήστε μαζί μας.</p>
-                <div class="contact-methods">
-                    <div class="contact-item">
-                        <i class="fa-brands fa-instagram"></i>
-                        <div>
-                            <strong>Instagram Direct</strong>
-                            <p><a href="https://www.instagram.com/veridis_duo_/" target="_blank" rel="noopener noreferrer">@veridis_duo_</a></p>
-                        </div>
-                    </div>
-                    <div class="contact-item">
-                        <i class="fa-brands fa-github"></i>
-                        <div>
-                            <strong>GitHub</strong>
-                            <p><a href="https://github.com/MASCARI1914" target="_blank" rel="noopener noreferrer">github.com/MASCARI1914</a></p>
-                        </div>
-                    </div>
-                </div>
-            </div>
-
-            <div class="contact-form-wrapper">
-                <form class="contact-form" id="contactForm" action="https://api.web3forms.com/submit" method="POST">
-                    <input type="hidden" name="access_key" value="53691fc7-a143-46b6-99ec-f3da63b6e9b6">
-                    <input type="hidden" name="subject" value="Νέο μήνυμα από τη φόρμα Veridis Duo">
-                    <input type="checkbox" name="botcheck" class="hidden" style="display:none">
-
-                    <div class="form-group">
-                        <label for="name">Ονοματεπώνυμο</label>
-                        <input type="text" id="name" name="name" required placeholder="π.χ. Γιάννης Παπαδόπουλος">
-                    </div>
-                    <div class="form-group">
-                        <label for="email">Email</label>
-                        <input type="email" id="email" name="email" required placeholder="name@example.com">
-                    </div>
-                    <div class="form-group">
-                        <label for="service">Ενδιαφέρον για Υπηρεσία</label>
-                        <select id="service" name="service">
-                            <option value="web">Κατασκευή Ιστοσελίδας</option>
-                            <option value="graphic-apparel">Graphic Design & Apparel Designs</option>
-                            <option value="social-sports">Social Media & Sports Graphics</option>
-                            <option value="nfc">NFC Κάρτες & Πλακέτες Review</option>
-                            <option value="all">Ολοκληρωμένο Πακέτο</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label for="message">Μήνυμα / Σημειώσεις</label>
-                        <textarea id="message" name="message" rows="4" required placeholder="Πείτε μας λίγα λόγια για το τι χρειάζεστε..."></textarea>
-                    </div>
-                    <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
-                        <span>Αποστολή Μηνύματος</span> <i class="fa-solid fa-paper-plane"></i>
-                    </button>
-                    <div id="formFeedback" class="form-feedback"></div>
-                </form>
-            </div>
+        <div class="form-group">
+          <label for="message">Μήνυμα</label>
+          <textarea id="message" name="message" rows="4" required placeholder="Πείτε μας λίγα λόγια για το τι χρειάζεστε…"></textarea>
         </div>
-    </section>
 
-    <footer>
-        <div class="container footer-content">
-            <p>&copy; 2026 Veridis Duo. All rights reserved.</p>
-            <div class="social-links">
-                <a href="https://www.instagram.com/veridis_duo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
-                <a href="https://github.com/MASCARI1914" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
-                <a href="#contact" aria-label="Contact"><i class="fa-solid fa-envelope"></i></a>
-            </div>
-        </div>
-    </footer>
+        <button type="submit" class="btn btn-primary btn-block" id="submitBtn">
+          <span>Αποστολή μηνύματος</span>
+          <svg class="ico" aria-hidden="true"><use href="#i-send"></use></svg>
+        </button>
+        <p id="formFeedback" class="form-feedback" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </div>
+</section>
 
-    <script src="assets/js/main.js"></script>
+</main>
+
+<footer>
+  <div class="container footer-content">
+    <p>&copy; 2026 Veridis Duo. All rights reserved.</p>
+    <div class="social-links">
+      <a href="https://www.instagram.com/veridis_duo_/" target="_blank" rel="noopener noreferrer" aria-label="Instagram"><svg class="ico" aria-hidden="true"><use href="#i-social"></use></svg></a>
+      <a href="https://github.com/MASCARI1914" target="_blank" rel="noopener noreferrer" aria-label="GitHub"><svg class="ico" aria-hidden="true"><use href="#i-github"></use></svg></a>
+      <a href="#contact" aria-label="Επικοινωνία"><svg class="ico" aria-hidden="true"><use href="#i-mail"></use></svg></a>
+    </div>
+  </div>
+</footer>
+
+<script src="assets/js/main.js" defer></script>
 </body>
 </html>
