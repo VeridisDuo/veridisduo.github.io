@@ -1,12 +1,4 @@
-/* Veridis Duo — main.js
-   Changes from the previous version:
-   - the cursor-glow effect was removed: it created a second glow element on top of
-     the one already in the HTML, and its mousemove handler ran querySelectorAll plus
-     a style write for every card on every pointer move, unthrottled.
-   - scroll reveals now unobserve once they fire.
-   - the NFC tilt is rAF-throttled, pointer-gated, and skipped under reduced motion.
-   - the mobile menu reports its state through aria-expanded and closes on Escape.
-*/
+/* Veridis Duo — main.js */
 (function () {
   'use strict';
 
@@ -161,6 +153,15 @@
           submitBtn.disabled = false;
           if (label) label.textContent = idleText;
         }
+      });
+    }
+
+    /* ---------- 6. fullscreen flashlight effect ---------- */
+    var flashlight = document.getElementById('flashlight');
+    if (flashlight && finePointer.matches && !reduceMotion.matches) {
+      window.addEventListener('mousemove', function (e) {
+        flashlight.style.left = e.clientX + 'px';
+        flashlight.style.top = e.clientY + 'px';
       });
     }
   });
