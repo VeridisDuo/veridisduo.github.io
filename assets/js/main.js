@@ -66,7 +66,6 @@
     } else {
       revealTargets.forEach(function (el, i) {
         el.classList.add('reveal');
-        // stagger siblings inside the same grid, capped so nothing lags behind
         el.style.transitionDelay = (Math.min(i % 4, 3) * 0.07) + 's';
       });
 
@@ -114,7 +113,33 @@
       });
     }
 
-    /* ---------- 5. contact form ---------- */
+    /* ---------- 5. file upload & remove logic ---------- */
+    var fileInput = document.getElementById('attachment');
+    var fileNameSpan = document.getElementById('fileName');
+    var removeFileBtn = document.getElementById('removeFileBtn');
+
+    if (fileInput && fileNameSpan && removeFileBtn) {
+      fileInput.addEventListener('change', function () {
+        if (fileInput.files && fileInput.files.length > 0) {
+          fileNameSpan.textContent = fileInput.files[0].name;
+          fileNameSpan.style.color = 'var(--text-dark)';
+          removeFileBtn.style.display = 'flex';
+        } else {
+          fileNameSpan.textContent = 'Επιλέξτε αρχείο (προαιρετικό)';
+          fileNameSpan.style.color = '';
+          removeFileBtn.style.display = 'none';
+        }
+      });
+
+      removeFileBtn.addEventListener('click', function () {
+        fileInput.value = '';
+        fileNameSpan.textContent = 'Επιλέξτε αρχείο (προαιρετικό)';
+        fileNameSpan.style.color = '';
+        removeFileBtn.style.display = 'none';
+      });
+    }
+
+    /* ---------- 6. contact form ---------- */
     var form = document.getElementById('contactForm');
     var feedback = document.getElementById('formFeedback');
     var submitBtn = document.getElementById('submitBtn');
@@ -142,6 +167,11 @@
             feedback.style.color = 'var(--accent-green)';
             feedback.textContent = 'Ευχαριστούμε! Το μήνυμά σας στάλθηκε — απαντάμε αυθημερόν.';
             form.reset();
+            if (fileNameSpan && removeFileBtn) {
+              fileNameSpan.textContent = 'Επιλέξτε αρχείο (προαιρετικό)';
+              fileNameSpan.style.color = '';
+              removeFileBtn.style.display = 'none';
+            }
           } else {
             feedback.style.color = '#b3261e';
             feedback.textContent = 'Το μήνυμα δεν στάλθηκε. Δοκιμάστε ξανά ή γράψτε μας στο Instagram.';
@@ -156,7 +186,7 @@
       });
     }
 
-/* ---------- 6. fullscreen flashlight effect ---------- */
+    /* ---------- 7. fullscreen flashlight effect ---------- */
     var flashlight = document.getElementById('flashlight');
     if (flashlight) {
       flashlight.style.left = '50vw';
