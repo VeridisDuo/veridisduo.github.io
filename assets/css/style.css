@@ -523,3 +523,62 @@ body:hover .cursor-flashlight {
     display: none;
   }
 }
+
+
+/* ==========================================================================
+   File Upload Custom Styling
+   ========================================================================== */
+.file-upload-wrapper {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: .5rem;
+}
+
+.file-input-hidden {
+  display: none;
+}
+
+.file-upload-btn {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  width: 100%;
+  background: var(--bg-main);
+  border: 1px dashed var(--border-color);
+  border-radius: 12px;
+  padding: .82rem 1rem;
+  font-size: .94rem;
+  color: var(--text-muted);
+  cursor: pointer;
+  transition: border-color .2s var(--ease-soft), background-color .2s var(--ease-soft), color .2s var(--ease-soft);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.file-upload-btn:hover {
+  border-color: var(--accent-green);
+  color: var(--text-dark);
+  background: var(--bg-card);
+}
+
+.file-remove-btn {
+  background: var(--bg-card-alt);
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  width: 42px;
+  height: 42px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: #b3261e;
+  cursor: pointer;
+  flex: none;
+  transition: background-color .2s ease, border-color .2s ease;
+}
+
+.file-remove-btn:hover {
+  background: #fde8e8;
+  border-color: #b3261e;
+}
